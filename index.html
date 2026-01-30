@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Game PKn Kelas 2</title>
+<style>
+body{
+    margin:0;
+    font-family:"Comic Sans MS", Arial, sans-serif;
+    background:linear-gradient(#a2d2ff,#ffffff);
+    text-align:center;
+}
+#game{
+    width:95%;
+    max-width:1000px;
+    margin:20px auto;
+    background:#ffffff;
+    border-radius:25px;
+    padding:25px;
+    box-shadow:0 0 20px rgba(0,0,0,0.3);
+}
+.character{
+    font-size:90px;
+}
+.option{
+    width:90%;
+    margin:15px auto;
+    padding:25px;
+    font-size:26px;
+    background:#f1f2f6;
+    border-radius:20px;
+    cursor:pointer;
+    border:4px solid #3a86ff;
+}
+.option:hover{
+    background:#90dbf4;
+}
+#result{
+    font-size:40px;
+    margin:15px;
+}
+#score{
+    font-size:24px;
+}
+footer{
+    font-size:16px;
+    margin:15px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎮 Petualangan Keberagaman 🎮</h1>
+<h2>PKn Kelas 2</h2>
+
+<audio autoplay loop>
+    <source src="musik-orkestra.mp3" type="audio/mpeg">
+</audio>
+
+<div id="game">
+    <div class="character" id="char">🧒</div>
+    <h2 id="question">Soal</h2>
+    <div id="options"></div>
+    <div id="result"></div>
+    <div id="score"></div>
+</div>
+
+<footer>
+    Dibuat oleh: <b>Maedi, S.Pd.,Gr.</b><br>
+    SDN 02 Sungai Laur
+</footer>
+
+<script>
+const soal = [
+{q:"1. Indonesia memiliki banyak suku dan budaya. Hal ini disebut …", o:["Keberagaman","Kesamaan","Keseragaman","Persamaan"], a:0},
+{q:"2. Sikap kita kepada teman yang berbeda agama adalah …", o:["Menghormati","Mengejek","Menjauhi","Marah"], a:0},
+{q:"3. Contoh keberagaman di kelas adalah …", o:["Teman dari daerah berbeda","Semua sama","Semua hobi sama","Semua seragam"], a:0},
+{q:"4. Jika teman berbicara bahasa daerah, kita harus …", o:["Menghargai","Menertawakan","Marah","Mengejek"], a:0},
+{q:"5. Lagu daerah menunjukkan keberagaman …", o:["Budaya","Ukuran","Warna","Bentuk"], a:0},
+
+{q:"6. Bermain bersama tanpa memilih teman menunjukkan sikap …", o:["Toleransi","Egois","Pemarah","Malas"], a:0},
+{q:"7. Pakaian adat berasal dari …", o:["Daerah tertentu","Sekolah","Pasar","Rumah"], a:0},
+{q:"8. Teman berbeda suku harus kita …", o:["Hargai","Jauhi","Musuh","Diamkan"], a:0},
+{q:"9. Mendengarkan pendapat teman berarti …", o:["Menghargai","Mengejek","Memaksa","Marah"], a:0},
+{q:"10. Semboyan Indonesia adalah …", o:["Bhinneka Tunggal Ika","Satu warna","Satu budaya","Satu daerah"], a:0},
+
+{q:"11. Gotong royong artinya …", o:["Kerja sama","Bertengkar","Sendiri","Malas"], a:0},
+{q:"12. Menghargai perbedaan membuat hidup menjadi …", o:["Rukun","Sedih","Kacau","Marah"], a:0},
+{q:"13. Walau berbeda hobi kita tetap bisa …", o:["Berteman","Bermusuhan","Bertengkar","Menjauh"], a:0},
+{q:"14. Contoh agama di Indonesia adalah …", o:["Islam dan Kristen","Satu saja","Tidak ada","Sama semua"], a:0},
+{q:"15. Saat teman beribadah kita sebaiknya …", o:["Tidak mengganggu","Berisik","Mengejek","Mengganggu"], a:0},
+
+{q:"16. Jika pendapat teman berbeda, kita harus …", o:["Menghormati","Memarahi","Memaksa","Menertawakan"], a:0},
+{q:"17. Keberagaman membuat bangsa Indonesia …", o:["Bersatu","Terpecah","Bertengkar","Sedih"], a:0},
+{q:"18. Sikap adil berarti …", o:["Tidak membeda-bedakan","Memilih teman","Mengabaikan","Egois"], a:0},
+{q:"19. Arti Bhinneka Tunggal Ika adalah …", o:["Berbeda-beda tetapi tetap satu","Sama semua","Satu budaya","Satu daerah"], a:0},
+{q:"20. Saat kerja kelompok kita harus …", o:["Bekerja sama","Sendiri","Diam","Bertengkar"], a:0},
+
+{q:"21. Menghargai perbedaan disebut sikap …", o:["Toleransi","Permusuhan","Kemarahan","Ketakutan"], a:0},
+{q:"22. Sikap saling menghargai menciptakan …", o:["Kedamaian","Keributan","Kesedihan","Masalah"], a:0},
+{q:"23. Mengejek budaya lain adalah sikap …", o:["Tidak baik","Terpuji","Benar","Hebat"], a:0},
+{q:"24. Jika teman berbeda kebiasaan kita harus …", o:["Menghargai","Membenci","Menjauh","Marah"], a:0},
+{q:"25. Menghargai perbedaan sesuai nilai …", o:["Pancasila","Egoisme","Kesombongan","Kemalasan"], a:0},
+];
+
+let i = 0, skor = 0;
+const karakter = ["🧒","👧","👦","🧑","👩"];
+
+function tampil(){
+    document.getElementById("result").innerHTML="";
+    document.getElementById("char").innerHTML=karakter[i%karakter.length];
+    document.getElementById("question").innerHTML=soal[i].q;
+    let ops = document.getElementById("options");
+    ops.innerHTML="";
+    soal[i].o.forEach((x,j)=>{
+        let d=document.createElement("div");
+        d.className="option";
+        d.innerHTML=x;
+        d.onclick=()=>cek(j);
+        ops.appendChild(d);
+    });
+    document.getElementById("score").innerHTML="Skor: "+skor;
+}
+
+function cek(j){
+    if(j===soal[i].a){
+        document.getElementById("result").innerHTML="✔️ BENAR";
+        skor+=4;
+    }else{
+        document.getElementById("result").innerHTML="❌ SALAH";
+    }
+    i++;
+    if(i<soal.length){
+        setTimeout(tampil,1000);
+    }else{
+        document.getElementById("game").innerHTML=
+        "<h2>🎉 SELESAI 🎉</h2><h1>Skor Akhir: "+skor+
+        "</h1><p>Kamu Anak Hebat yang Menghargai Keberagaman 🇮🇩</p>";
+    }
+}
+
+tampil();
+</script>
+
+</body>
+</html>
